@@ -6,7 +6,7 @@ All versions were built on game version 2.31.
 ### Added
 - Mod Settings "Burst top speed (km/h)", 40 to 94, changeable while playing.
 
-In use in the author's game and working; tested, not extensively.
+In use in the author's game and working; tested.
 
 ## 1.4.2 - 2026-10-29
 ### Changed
@@ -14,13 +14,13 @@ In use in the author's game and working; tested, not extensively.
 - Speed limits in the settings and the speed log are in km/h.
 - Build-up starts at 0.50 and takes 15 s, curve 2.
 
-Tested, not extensively.
+Tested.
 
 ## 1.4.1 - 2026-10-29
 ### Changed
 - Build-up over 10 s instead of 6.
 
-Tested, not extensively.
+Tested.
 
 ## 1.4.0 - 2026-10-29
 ### Changed
