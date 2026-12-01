@@ -2,6 +2,14 @@
 
 All versions were built on game version 2.31.
 
+## 1.4.4 - 2026-11-30
+### Changed
+- Defaults set to the values the author plays with: sprint speed limit 65 km/h (was 50), seconds to full speed 5 (was 15). Two Mod Settings descriptions follow the new numbers. Saved Mod Settings values are kept.
+### Added
+- Optional file `optional/chrome-upkeep-link/` (Chrome Upkeep link 1.0.0): worn leg chrome loses its Chrome Stride sprint bonus by Cyberslop Chrome Upkeep's own wear rules. Compiles to nothing without Chrome Upkeep 1.7.0 or newer.
+
+Game version 2.5. The new defaults have been in use through Mod Settings; the Chrome Upkeep link is installed in the author's game, not run in game yet.
+
 ## 1.4.3 - 2026-10-29
 ### Added
 - Mod Settings "Burst top speed (km/h)", 40 to 94, changeable while playing.

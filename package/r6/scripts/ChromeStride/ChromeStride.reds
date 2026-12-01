@@ -1,9 +1,9 @@
-// Chrome Stride 1.4.3, 2026-10-29.
+// Chrome Stride 1.4.4, 2026-11-30.
 // Sprint speed from leg cyberware. The tier bonuses, the 94 km/h (26 m/s) speed cap (a wild cheetah's measured top speed) and the
 // raised engine ground / air limits are in r6\tweaks\zz_ChromeStride\ChromeStride.yaml.
 //
-// This file (Mod Settings > Chrome Stride; Mod Settings itself is optional, the defaults below apply without it):
-//  - Sprint speed limit (50 km/h, 94 = off): ceiling for the normal sprint. The burst (up to 94 km/h) and Running Man's
+// This file (Mod Settings > Chrome Stride; the Nexus release lists Mod Settings, Running Man and Gameplay Restrictions as requirements; the defaults below are the author's play values):
+//  - Sprint speed limit (65 km/h, 94 = off): ceiling for the normal sprint. The burst (up to 94 km/h) and Running Man's
 //    double sprint ignore it. Speeds in the settings and the speed log are km/h (m/s); internally m/s.
 //  - Carrying a body: x0.54 on the sprint and a 36 km/h (10 m/s) ceiling. No double sprint or burst with a body.
 //  - Sprint stamina (on): sprinting burns stamina (vanilla and Dark Future make it free). At 0 stamina V is winded and
@@ -12,7 +12,7 @@
 //    forward kick, the vanilla dash sound and screen effect, and a fast stamina drain. It lasts as long as stamina allows
 //    (or a set number of seconds), there is no cooldown; it needs a little stamina and ends with V winded.
 //  - Running Man's plain double sprint (burst off) costs stamina per second instead of per frame.
-//  - Sprint build-up (on): the sprint starts at 50 % of top speed and builds up over 15 s while you keep sprinting, more of
+//  - Sprint build-up (on): the sprint starts at 50 % of top speed and builds up over 5 s while you keep sprinting, more of
 //    the gain early. It follows the speed you really have: jumps and slides keep it, a stop, a wall
 //    or being winded loses it, and it rebuilds from there.
 //  - Jenkins' Tendons steady (on): its bonus stays full while sprinting instead of a start kick that fades, so the
@@ -22,6 +22,7 @@
 // All speed changes are one Multiplier on MaxSpeed that only exists while V is in the Sprint state.
 // Without Running Man the vanilla two-step sprint is switched off, so the double tap parts do nothing.
 //
+// 1.4.4: defaults = the author's own play values: normal sprint limit 65 km/h (18.1 m/s), build-up over 5 s (were 50 km/h / 15 s).
 // 1.4.3: Mod Settings "Burst top speed (km/h)", 40 to 94, live (tweak the burst speed on the fly).
 // 1.4.2: normal sprint limit 50 km/h (13.9 m/s), burst unchanged up to 94 km/h (conserve energy, burst only when top
 //        speed is needed); limits in km/h (new keys sprintLimitKmh / carryLimitKmh), build-up 0.50 over 15 s, curve 2,
@@ -47,11 +48,11 @@ public class ChromeStrideSettings extends ScriptableSystem {
   @runtimeProperty("ModSettings.category", "Sprint speed")
   @runtimeProperty("ModSettings.category.order", "0")
   @runtimeProperty("ModSettings.displayName", "Sprint speed limit (km/h)")
-  @runtimeProperty("ModSettings.description", "Ceiling for the normal sprint, however much chrome you have. 50 = 50 km/h (13.9 m/s), a sustainable hard run; the double tap burst goes up to the mod's cap of 94 km/h (26 m/s, a wild cheetah) and ignores this limit, as does Running Man's double sprint. 94 = off. 54 km/h (15 m/s) = the game's own old limit.")
+  @runtimeProperty("ModSettings.description", "Ceiling for the normal sprint, however much chrome you have. 65 = 65 km/h (18.1 m/s), a hard run; the double tap burst goes up to the mod's cap of 94 km/h (26 m/s, a wild cheetah) and ignores this limit, as does Running Man's double sprint. 94 = off. 54 km/h (15 m/s) = the game's own old limit.")
   @runtimeProperty("ModSettings.min", "36.0")
   @runtimeProperty("ModSettings.max", "94.0")
   @runtimeProperty("ModSettings.step", "1.0")
-  public let sprintLimitKmh: Float = 50.0;
+  public let sprintLimitKmh: Float = 65.0;
 
   @runtimeProperty("ModSettings.mod", "Chrome Stride")
   @runtimeProperty("ModSettings.category", "Sprint speed")
@@ -223,7 +224,7 @@ public class ChromeStrideSettings extends ScriptableSystem {
   @runtimeProperty("ModSettings.category", "Sprint build-up")
   @runtimeProperty("ModSettings.category.order", "3")
   @runtimeProperty("ModSettings.displayName", "Start speed (x sprint)")
-  @runtimeProperty("ModSettings.description", "Share of your full sprint speed when a sprint starts from a stop. 0.50 = 50 %: 25 km/h (6.9 m/s) at the 50 km/h limit.")
+  @runtimeProperty("ModSettings.description", "Share of your full sprint speed when a sprint starts from a stop. 0.50 = 50 %: 32.5 km/h (9.0 m/s) at the 65 km/h limit.")
   @runtimeProperty("ModSettings.dependency", "momentum")
   @runtimeProperty("ModSettings.min", "0.2")
   @runtimeProperty("ModSettings.max", "1.0")
@@ -239,7 +240,7 @@ public class ChromeStrideSettings extends ScriptableSystem {
   @runtimeProperty("ModSettings.min", "1.0")
   @runtimeProperty("ModSettings.max", "20.0")
   @runtimeProperty("ModSettings.step", "0.5")
-  public let momentumSeconds: Float = 15.0;
+  public let momentumSeconds: Float = 5.0;
 
   @runtimeProperty("ModSettings.mod", "Chrome Stride")
   @runtimeProperty("ModSettings.category", "Sprint build-up")
